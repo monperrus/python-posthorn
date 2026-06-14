@@ -26,12 +26,12 @@ print(response)
 > [!NOTE]
 > The endpoint path and required payload fields are configured per
 > deployment and not fixed by this client. For example, the deployment at
-> `rootmab.monperrus.net:8088` exposes its send endpoint at `/api/send` and
+> `example.com:8080` exposes its send endpoint at `/api/send` and
 > requires both `message` and `subject_line`:
 >
 > ```python
 > client = PosthornClient(
->     "http://rootmab.monperrus.net:8088",
+>     "http://example.com:8080",
 >     "your-api-key",
 >     default_path="/api/send",
 > )

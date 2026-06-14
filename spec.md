@@ -6,7 +6,7 @@ in `craigmccaskill/posthorn`, not by paraphrasing the marketing docs.
 It also includes one set of deployment-specific findings observed against a
 live Posthorn instance on `2026-06-14`:
 
-- base URL: `http://rootmab.monperrus.net:8088`
+- base URL: `http://example.com:8080`
 - discovered endpoint path: `/api/send`
 - observed required fields on that deployment: `message`, `subject_line`
 
@@ -35,7 +35,7 @@ them in config, for example `/api/transactional`.
 
 Live deployment note:
 
-- the instance at `http://rootmab.monperrus.net:8088` exposes `/healthz`,
+- the instance at `http://example.com:8080` exposes `/healthz`,
   `/metrics`, and an API endpoint at `/api/send`
 
 ## 2. Common behavior for configured endpoint paths
@@ -584,7 +584,7 @@ Content-Type: application/json; charset=utf-8
 Live deployment confirmation:
 
 - Date: `2026-06-14`
-- URL: `http://rootmab.monperrus.net:8088/api/send`
+- URL: `http://example.com:8080/api/send`
 - Auth: Bearer API key
 - Payload:
 
@@ -627,7 +627,7 @@ Content-Type: application/json; charset=utf-8
 
 Live deployment confirmation:
 
-- Sending `{}` to `http://rootmab.monperrus.net:8088/api/send` returned `422`
+- Sending `{}` to `http://example.com:8080/api/send` returned `422`
 - Observed fields map included:
 
 ```json
@@ -697,7 +697,7 @@ It is not safe to hardcode:
 
 Those are endpoint-config dependent.
 
-## 18. Deployment-specific findings from `rootmab.monperrus.net:8088`
+## 18. Deployment-specific findings from `example.com:8080`
 
 These findings are not guaranteed by Posthorn itself; they describe one real
 deployment observed on `2026-06-14`.
@@ -720,7 +720,7 @@ deployment observed on `2026-06-14`.
 Practical implication for the Python client:
 
 - for this deployment, configure:
-  - `base_url = "http://rootmab.monperrus.net:8088"`
+  - `base_url = "http://example.com:8080"`
   - `path = "/api/send"`
 - and send at minimum:
 
