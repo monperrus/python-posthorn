@@ -1,3 +1,5 @@
+__version__ = "0.1.0"
+
 from .client import PosthornClient
 from .exceptions import (
     PosthornAPIError,
@@ -12,6 +14,7 @@ from .exceptions import (
 from .models import DryRunResponse, PreparedMessage, SuccessResponse, ValidationErrorBody
 
 __all__ = [
+    "__version__",
     "DryRunResponse",
     "PosthornAPIError",
     "PosthornAuthError",
