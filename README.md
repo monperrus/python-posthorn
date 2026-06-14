@@ -42,6 +42,24 @@ print(response)
 > Check with the operator of your Posthorn instance for its configured path
 > and required fields.
 
+## Setting the recipient
+
+In API-key mode, each endpoint has a configured recipient (`to`) list — the
+payload does not need a `to` or `email` field for that. To send to a
+different recipient for a single request, set the reserved `to_override`
+field to a string or a list of email addresses:
+
+```python
+response = client.send({
+    "message": "hello",
+    "subject_line": "Greetings",
+    "to_override": "alice@example.com",
+})
+```
+
+`to_override` only overrides recipients; the sender identity is fixed by the
+endpoint configuration and cannot be overridden per-request.
+
 ## Features
 
 - `GET /healthz`
